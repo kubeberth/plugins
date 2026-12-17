@@ -33,7 +33,7 @@ spec:
     - name: executor
       upstream: gcr.io/kaniko-project/executor:v1.23.2
       ghcrMirror: ghcr.io/kubeberth/kaniko-executor:v1.23.2
-      chinaMirror: registry.cn-hangzhou.aliyuncs.com/kubeberth/kaniko-executor:v1.23.2
+      chinaMirror: crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com/kubeberth/kaniko-executor:v1.23.2
       fallbackMirror: m.daocloud.io/gcr.io/kaniko-project/executor:v1.23.2
   manifests: []
   configSchema:

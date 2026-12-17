@@ -32,11 +32,11 @@ jobs:
 
       - name: Login to Aliyun ACR (optional)
         if: ${{ inputs.sync_acr && secrets.ACR_USERNAME != '' }}
-        run: echo "${{ secrets.ACR_PASSWORD }}" | skopeo login "${{ secrets.ACR_REGISTRY || 'registry.cn-hangzhou.aliyuncs.com' }}" -u "${{ secrets.ACR_USERNAME }}" --password-stdin
+        run: echo "${{ secrets.ACR_PASSWORD }}" | skopeo login "${{ secrets.ACR_REGISTRY || 'crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com' }}" -u "${{ secrets.ACR_USERNAME }}" --password-stdin
 
       - name: Mirror all plugin images to GHCR (and Aliyun ACR)
         env:
-          ACR_REGISTRY: ${{ secrets.ACR_REGISTRY || 'registry.cn-hangzhou.aliyuncs.com' }}
+          ACR_REGISTRY: ${{ secrets.ACR_REGISTRY || 'crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com' }}
           ACR_NAMESPACE: ${{ secrets.ACR_NAMESPACE || 'kubeberth' }}
           HAS_ACR: ${{ secrets.ACR_USERNAME != '' && inputs.sync_acr }}
         run: |

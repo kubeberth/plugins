@@ -25,7 +25,7 @@ spec:
     - name: zot
       upstream: ghcr.io/project-zot/zot-linux-amd64:v2.1.2
       ghcrMirror: ghcr.io/kubeberth/zot-linux-amd64:v2.1.2
-      chinaMirror: registry.cn-hangzhou.aliyuncs.com/kubeberth/zot-linux-amd64:v2.1.2
+      chinaMirror: crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com/kubeberth/zot-linux-amd64:v2.1.2
       fallbackMirror: m.daocloud.io/ghcr.io/project-zot/zot-linux-amd64:v2.1.2
   manifests:
     - path: manifests/install.yaml

@@ -1,6 +1,6 @@
 {
   "apiVersion": "kubeberth.io/v1alpha1",
-  "generatedAt": "2026-12-17T03:09:35Z",
+  "generatedAt": "2026-12-17T03:27:50Z",
   "repository": "https://github.com/kubeberth/plugins",
   "plugins": [
     {
@@ -31,14 +31,14 @@
           "name": "gateway",
           "upstream": "docker.io/envoyproxy/gateway:v1.2.6",
           "ghcrMirror": "ghcr.io/kubeberth/envoy-gateway:v1.2.6",
-          "chinaMirror": "registry.cn-hangzhou.aliyuncs.com/kubeberth/envoy-gateway:v1.2.6",
+          "chinaMirror": "crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com/kubeberth/envoy-gateway:v1.2.6",
           "fallbackMirror": "docker.1ms.run/envoyproxy/gateway:v1.2.6"
         },
         {
           "name": "envoy",
           "upstream": "docker.io/envoyproxy/envoy:distroless-v1.32.3",
           "ghcrMirror": "ghcr.io/kubeberth/envoy:distroless-v1.32.3",
-          "chinaMirror": "registry.cn-hangzhou.aliyuncs.com/kubeberth/envoy:distroless-v1.32.3",
+          "chinaMirror": "crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com/kubeberth/envoy:distroless-v1.32.3",
           "fallbackMirror": "docker.1ms.run/envoyproxy/envoy:distroless-v1.32.3"
         }
       ],
@@ -75,8 +75,8 @@
         }
       ],
       "packageUrl": "https://github.com/kubeberth/plugins/releases/download/v0.1.0/envoy-gateway-0.1.0.tgz",
-      "sha256": "8b3baa0832f4e1011fc08db402fa27f746e4447275040e333a23ea1ecbb9b238",
-      "sizeBytes": 1383
+      "sha256": "1f5f0d876bc75671e99883477807163b10db1cecf26955356b68ec50de8aa596",
+      "sizeBytes": 1403
     },
     {
       "id": "helm-delivery",
@@ -124,7 +124,7 @@
         }
       ],
       "packageUrl": "https://github.com/kubeberth/plugins/releases/download/v0.1.0/helm-delivery-0.1.0.tgz",
-      "sha256": "d944094b171971ea130931007e0d1dfc6605818f8935d0a8d76c931641328811",
+      "sha256": "fe823a87ce9b5fdb95a86880794bae7ace3ecf1776d1891ae2f8c21141cb2e6f",
       "sizeBytes": 1174
     },
     {
@@ -185,7 +185,7 @@
         }
       ],
       "packageUrl": "https://github.com/kubeberth/plugins/releases/download/v0.1.0/im-notifier-0.1.0.tgz",
-      "sha256": "65571cb76b484a8884feab90bbaf8fa4b9d919812987207385a621a556603c26",
+      "sha256": "b34be015962d5122fae6784a4969d82dfa3d20384a099abf439a2d5679f74583",
       "sizeBytes": 1103
     },
     {
@@ -230,7 +230,7 @@
           "name": "executor",
           "upstream": "gcr.io/kaniko-project/executor:v1.23.2",
           "ghcrMirror": "ghcr.io/kubeberth/kaniko-executor:v1.23.2",
-          "chinaMirror": "registry.cn-hangzhou.aliyuncs.com/kubeberth/kaniko-executor:v1.23.2",
+          "chinaMirror": "crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com/kubeberth/kaniko-executor:v1.23.2",
           "fallbackMirror": "m.daocloud.io/gcr.io/kaniko-project/executor:v1.23.2"
         }
       ],
@@ -262,8 +262,8 @@
         }
       ],
       "packageUrl": "https://github.com/kubeberth/plugins/releases/download/v0.1.0/kaniko-builder-0.1.0.tgz",
-      "sha256": "8c5e768a9b239392a91d2e80660b2e656d94b2cba92ed583c9293af3a7e35683",
-      "sizeBytes": 1264
+      "sha256": "dca6bf7593ec10996484765ad2e7286d00590e9dc6c9c218c643f24317985393",
+      "sizeBytes": 1287
     },
     {
       "id": "local-registry",
@@ -292,7 +292,7 @@
           "name": "zot",
           "upstream": "ghcr.io/project-zot/zot-linux-amd64:v2.1.2",
           "ghcrMirror": "ghcr.io/kubeberth/zot-linux-amd64:v2.1.2",
-          "chinaMirror": "registry.cn-hangzhou.aliyuncs.com/kubeberth/zot-linux-amd64:v2.1.2",
+          "chinaMirror": "crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com/kubeberth/zot-linux-amd64:v2.1.2",
           "fallbackMirror": "m.daocloud.io/ghcr.io/project-zot/zot-linux-amd64:v2.1.2"
         }
       ],
@@ -329,8 +329,8 @@
         }
       ],
       "packageUrl": "https://github.com/kubeberth/plugins/releases/download/v0.1.0/local-registry-0.1.0.tgz",
-      "sha256": "b8b35221e4b38eb74b43323783314d480adf90cadfe531654456a8efbd397a16",
-      "sizeBytes": 1906
+      "sha256": "9948be9e90b82b571cf0a0936c091dac5712b893f659578738664eda96ae17ed",
+      "sizeBytes": 1929
     }
   ]
 }
