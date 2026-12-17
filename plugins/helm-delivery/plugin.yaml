@@ -1,0 +1,38 @@
+apiVersion: kubeberth.io/v1alpha1
+kind: PluginPackage
+metadata:
+  id: helm-delivery
+  name: helm-delivery
+  displayName: White-Box Helm Chart & Air-Gapped Delivery
+  displayNameZh: 白盒 Helm Chart 导出与离线交付插件
+  version: 0.1.0
+  category: delivery
+  license: Apache-2.0
+  homepage: https://github.com/kubeberth/plugins/tree/main/plugins/helm-delivery
+  description: Captures live workloads, Gateway API routes, and config contracts from any Project Space into standard Helm v3 Charts (.tgz) and self-contained air-gapped OCI bundles for ToB delivery.
+  descriptionZh: 将项目空间内 AI 跑通的工作负载、Gateway API 路由与配置契约一键去噪捕获为标准 Helm v3 Chart（.tgz）或全量离线交付包，支持跨集群安装、Diff 对比、回滚与验收。
+spec:
+  type: delivery-provider
+  displayTier: space
+  installMode: builtin-capability
+  uiSlots:
+    - space-tab
+    - sidebar
+  capabilities:
+    - delivery-provider
+    - chart.published
+    - release.deployed
+  aiTools:
+    - name: check_delivery_readiness
+      method: GET
+      path: /openapi/v1/readiness
+      description: Run pre-delivery hygiene checks (:latest tags, missing probes, hostPath, manual exec hazards) before exporting a Helm Chart or cutting a Release.
+  images: []
+  manifests: []
+  configSchema:
+    - key: includeOfflineImages
+      label: Enable Offline OCI Image Bundling
+      labelZh: 启用离线 OCI 镜像封包导出
+      type: boolean
+      default: true
+      required: false

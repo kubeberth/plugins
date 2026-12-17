@@ -1,0 +1,9 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: eg
+  labels:
+    kubeberth.io/managed-by: kubeberth-plugin
+    kubeberth.io/plugin-id: envoy-gateway
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller

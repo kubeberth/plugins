@@ -1,0 +1,49 @@
+apiVersion: kubeberth.io/v1alpha1
+kind: PluginPackage
+metadata:
+  id: im-notifier
+  name: im-notifier
+  displayName: IM Approval Notifier (Feishu / DingTalk / WeCom)
+  displayNameZh: 飞书 / 钉钉 / 企业微信审批通知插件
+  version: 0.1.0
+  category: notification
+  license: Apache-2.0
+  homepage: https://github.com/kubeberth/plugins/tree/main/plugins/im-notifier
+  description: Delivers real-time approval, auto-approval, lease expiration, and release promotion notifications to Feishu, DingTalk, or WeCom group bots with HMAC-SHA256 signing support.
+  descriptionZh: 实时将红灯人工审批、绿灯自动放行、限时租约到期与版本发布晋级消息推送至飞书、钉钉或企业微信群机器人（支持 HMAC-SHA256 签名校验）。
+spec:
+  type: approval-notifier
+  displayTier: infrastructure
+  installMode: webhook-config
+  uiSlots: []
+  capabilities:
+    - request.created
+    - request.auto_approved
+    - request.approved
+    - request.rejected
+    - request.expired
+    - release.deployed
+  aiTools: []
+  images: []
+  manifests: []
+  configSchema:
+    - key: provider
+      label: IM Channel
+      labelZh: 通知渠道
+      type: select
+      options:
+        - feishu
+        - dingtalk
+        - wecom
+      default: feishu
+      required: true
+    - key: webhookUrl
+      label: Bot Webhook URL
+      labelZh: 机器人 Webhook 地址
+      type: string
+      required: true
+    - key: secretToken
+      label: Signing Secret (Optional)
+      labelZh: 加签密钥（选填）
+      type: secret
+      required: false

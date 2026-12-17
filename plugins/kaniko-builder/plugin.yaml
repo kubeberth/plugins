@@ -1,0 +1,56 @@
+apiVersion: kubeberth.io/v1alpha1
+kind: PluginPackage
+metadata:
+  id: kaniko-builder
+  name: kaniko-builder
+  displayName: In-Cluster Source Builder (Kaniko)
+  displayNameZh: 免本地 Docker 集群内源码构建 (Kaniko)
+  version: 0.1.0
+  category: builder
+  license: Apache-2.0
+  homepage: https://github.com/kubeberth/plugins/tree/main/plugins/kaniko-builder
+  description: Adds an in-cluster Dockerfile/Git source build engine to every Project Space so PMs and AI agents can build amd64/arm64 images and push to bound registries without installing Docker locally.
+  descriptionZh: 为项目空间启用免本地 Docker 的集群内源码构建引擎，产品经理和 AI 助手无需本机装 Docker 即可直接从 Git 编译匹配集群架构的镜像并推入仓库。
+spec:
+  type: builder-provider
+  displayTier: space
+  installMode: builtin-capability
+  uiSlots:
+    - space-tab
+  capabilities:
+    - builder-provider
+    - build.started
+  aiTools:
+    - name: start_source_build
+      method: POST
+      path: /openapi/v1/builds
+      description: Trigger an in-cluster Kaniko container image build from a Git URL and Dockerfile into the Space's bound container registry.
+    - name: list_source_builds
+      method: GET
+      path: /openapi/v1/builds
+      description: Query status and output image tags of recent in-cluster source builds in this Project Space.
+  images:
+    - name: executor
+      upstream: gcr.io/kaniko-project/executor:v1.23.2
+      chinaMirror: registry.cn-hangzhou.aliyuncs.com/kubeberth/kaniko-executor:v1.23.2
+      fallbackMirror: m.daocloud.io/gcr.io/kaniko-project/executor:v1.23.2
+  manifests: []
+  configSchema:
+    - key: executorImage
+      label: Kaniko Executor Image
+      labelZh: Kaniko 构建镜像
+      type: string
+      default: m.daocloud.io/gcr.io/kaniko-project/executor:v1.23.2
+      required: true
+    - key: cpuLimit
+      label: Build CPU Limit
+      labelZh: 单次构建 CPU 上限
+      type: string
+      default: "2"
+      required: false
+    - key: memoryLimit
+      label: Build Memory Limit
+      labelZh: 单次构建内存上限
+      type: string
+      default: 2Gi
+      required: false

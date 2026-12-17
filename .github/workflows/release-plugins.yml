@@ -1,0 +1,43 @@
+name: Release Plugin Packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Package all plugins and build index.json
+        run: |
+          TAG="${GITHUB_REF_NAME:-latest}"
+          if [[ "$TAG" == v* ]]; then
+            BASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+          else
+            BASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download"
+          fi
+          python3 scripts/build-index.py --base-url "$BASE_URL"
+          ls -lh dist/
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.tgz
+            dist/index.json
+          generate_release_notes: true

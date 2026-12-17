@@ -1,0 +1,50 @@
+apiVersion: kubeberth.io/v1alpha1
+kind: PluginPackage
+metadata:
+  id: local-registry
+  name: local-registry
+  displayName: In-Cluster OCI Registry (Zot)
+  displayNameZh: 集群内轻量私有镜像仓 (Zot)
+  version: 0.1.0
+  category: registry
+  license: Apache-2.0
+  homepage: https://github.com/kubeberth/plugins/tree/main/plugins/local-registry
+  description: Deploys a lightweight CNCF Zot OCI container registry inside the cluster with persistent storage so in-cluster Kaniko builds and spaces work out of the box without external Harbor/ACR.
+  descriptionZh: 一键在集群内部署轻量 CNCF Zot OCI 私有镜像仓库（挂载持久化存储卷），开箱即可承接集群内免 Docker 构建与业务镜像推送，无需先买外部 Harbor/ACR。
+spec:
+  type: registry-provider
+  displayTier: infrastructure
+  installMode: k8s-manifest
+  targetNamespace: kubeberth-system
+  uiSlots: []
+  capabilities:
+    - registry-provider
+    - oci-push
+  aiTools: []
+  images:
+    - name: zot
+      upstream: ghcr.io/project-zot/zot-linux-amd64:v2.1.2
+      chinaMirror: registry.cn-hangzhou.aliyuncs.com/kubeberth/zot-linux-amd64:v2.1.2
+      fallbackMirror: m.daocloud.io/ghcr.io/project-zot/zot-linux-amd64:v2.1.2
+  manifests:
+    - path: manifests/install.yaml
+      optional: false
+  configSchema:
+    - key: storageSize
+      label: Storage Size
+      labelZh: 存储容量
+      type: string
+      default: 20Gi
+      required: true
+    - key: servicePort
+      label: Registry Port
+      labelZh: 服务端口
+      type: number
+      default: 5000
+      required: true
+    - key: useChinaMirror
+      label: Use China Image Mirror
+      labelZh: 启用国内镜像加速
+      type: boolean
+      default: true
+      required: false
