@@ -31,18 +31,29 @@ jobs:
         run: echo "${{ secrets.GITHUB_TOKEN }}" | skopeo login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Login to Aliyun ACR (optional)
-        if: ${{ inputs.sync_acr && secrets.ACR_USERNAME != '' }}
-        run: echo "${{ secrets.ACR_PASSWORD }}" | skopeo login "${{ secrets.ACR_REGISTRY || 'crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com' }}" -u "${{ secrets.ACR_USERNAME }}" --password-stdin
+        if: ${{ inputs.sync_acr }}
+        env:
+          ACR_REGISTRY: ${{ secrets.ACR_REGISTRY }}
+          ACR_USERNAME: ${{ secrets.ACR_USERNAME }}
+          ACR_PASSWORD: ${{ secrets.ACR_PASSWORD }}
+        run: |
+          if [ -n "$ACR_USERNAME" ] && [ -n "$ACR_PASSWORD" ]; then
+            REG="${ACR_REGISTRY:-crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com}"
+            echo "$ACR_PASSWORD" | skopeo login "$REG" -u "$ACR_USERNAME" --password-stdin
+          else
+            echo "Skipping Aliyun ACR login (secrets not configured)"
+          fi
 
       - name: Mirror all plugin images to GHCR (and Aliyun ACR)
         env:
-          ACR_REGISTRY: ${{ secrets.ACR_REGISTRY || 'crpi-loty91pxotsr1frk.cn-hangzhou.personal.cr.aliyuncs.com' }}
-          ACR_NAMESPACE: ${{ secrets.ACR_NAMESPACE || 'kubeberth' }}
-          HAS_ACR: ${{ secrets.ACR_USERNAME != '' && inputs.sync_acr }}
+          ACR_REGISTRY: ${{ secrets.ACR_REGISTRY }}
+          ACR_USERNAME: ${{ secrets.ACR_USERNAME }}
+          SYNC_ACR: ${{ inputs.sync_acr }}
         run: |
           python3 - <<'PY'
           import os, pathlib, subprocess, yaml
 
+          sync_acr = os.environ.get("SYNC_ACR") == "true" and bool(os.environ.get("ACR_USERNAME"))
           for p in sorted(pathlib.Path("plugins").glob("*/plugin.yaml")):
               doc = yaml.safe_load(p.read_text(encoding="utf-8"))
               for img in (doc.get("spec") or {}).get("images") or []:
@@ -51,7 +62,7 @@ jobs:
                   if ghcr_dst:
                       print(f"Syncing {src} -> {ghcr_dst}")
                       subprocess.run(["skopeo", "copy", "--all", f"docker://{src}", f"docker://{ghcr_dst}"], check=True)
-                  if os.environ.get("HAS_ACR") == "true" and img.get("chinaMirror"):
+                  if sync_acr and img.get("chinaMirror"):
                       acr_dst = img["chinaMirror"]
                       print(f"Syncing {src} -> {acr_dst}")
                       subprocess.run(["skopeo", "copy", "--all", f"docker://{src}", f"docker://{acr_dst}"], check=True)
