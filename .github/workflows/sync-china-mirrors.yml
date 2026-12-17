@@ -47,11 +47,10 @@ jobs:
               doc = yaml.safe_load(p.read_text(encoding="utf-8"))
               for img in (doc.get("spec") or {}).get("images") or []:
                   src = img["upstream"]
-                  tag = src.rsplit(":", 1)[-1]
-                  name = f"{doc['metadata']['id']}-{img['name']}"
-                  ghcr_dst = f"ghcr.io/kubeberth/{name}:{tag}"
-                  print(f"Syncing {src} -> {ghcr_dst}")
-                  subprocess.run(["skopeo", "copy", "--all", f"docker://{src}", f"docker://{ghcr_dst}"], check=True)
+                  ghcr_dst = img.get("ghcrMirror")
+                  if ghcr_dst:
+                      print(f"Syncing {src} -> {ghcr_dst}")
+                      subprocess.run(["skopeo", "copy", "--all", f"docker://{src}", f"docker://{ghcr_dst}"], check=True)
                   if os.environ.get("HAS_ACR") == "true" and img.get("chinaMirror"):
                       acr_dst = img["chinaMirror"]
                       print(f"Syncing {src} -> {acr_dst}")

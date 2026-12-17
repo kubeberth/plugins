@@ -26,10 +26,12 @@ spec:
   images:
     - name: gateway
       upstream: docker.io/envoyproxy/gateway:v1.2.6
+      ghcrMirror: ghcr.io/kubeberth/envoy-gateway:v1.2.6
       chinaMirror: registry.cn-hangzhou.aliyuncs.com/kubeberth/envoy-gateway:v1.2.6
       fallbackMirror: docker.1ms.run/envoyproxy/gateway:v1.2.6
     - name: envoy
       upstream: docker.io/envoyproxy/envoy:distroless-v1.32.3
+      ghcrMirror: ghcr.io/kubeberth/envoy:distroless-v1.32.3
       chinaMirror: registry.cn-hangzhou.aliyuncs.com/kubeberth/envoy:distroless-v1.32.3
       fallbackMirror: docker.1ms.run/envoyproxy/envoy:distroless-v1.32.3
   manifests:
